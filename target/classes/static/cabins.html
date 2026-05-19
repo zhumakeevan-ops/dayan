@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Кабинки | Даян</title>
+    <style>
+        body {
+            background-color: #fdfaf0;
+            font-family: 'Georgia', serif;
+            text-align: center;
+            color: #333;
+            margin: 0;
+        }
+
+        nav {
+            background: #1a1a1a;
+            padding: 12px 30px;
+            border-bottom: 2px solid #c5a059;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Логотип в навбаре */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #c5a059;
+            object-fit: contain;
+            background: #121212;
+        }
+
+        .nav-logo-text {
+            color: #c5a059;
+            font-weight: bold;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #c5a059;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: white; }
+
+        h1 {
+            color: #c5a059;
+            margin-top: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        table {
+            width: 95%;
+            max-width: 1100px;
+            margin: 40px auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #c5a059;
+            color: white;
+            padding: 18px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        td {
+            border-bottom: 1px solid #eee5d3;
+            padding: 15px;
+            font-size: 15px;
+        }
+
+        tr:hover { background-color: #fff9eb; }
+
+        .id-column { font-weight: bold; color: #b8860b; width: 50px; }
+        .hall-name { text-align: left; font-weight: bold; padding-left: 30px; }
+        .view-btn { color: #b8860b; text-decoration: underline; font-size: 0.9rem; }
+        .view-btn:hover { color: #333; }
+        .capacity-badge { font-weight: bold; color: #1a1a1a; }
+
+        .book-btn {
+            background: linear-gradient(135deg, #c5a059 0%, #a68442 100%);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(197,160,89,0.2);
+        }
+
+        .book-btn:hover {
+            background: #1a1a1a;
+            color: #c5a059;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .theme-btn {
+            background: none;
+            border: 1px solid #c5a059;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        footer {
+            background: #121212;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer p { margin: 5px 0; }
+
+        /* Тёмная тема */
+        body.dark-mode { background-color: #1a1a1a; color: #f5f5f5; }
+        body.dark-mode nav { background-color: #121212; }
+        body.dark-mode table { background: #2a2118; color: #f5f5f5; }
+        body.dark-mode td { border-color: #3a3020; color: #f5f5f5; }
+        body.dark-mode tr:hover { background-color: #3a3020; }
+        body.dark-mode .capacity-badge { color: #f5f5f5; }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <!-- Логотип слева -->
+        <a href="даян1.html" class="nav-logo">
+            <img src="logo.png" alt="Даян" class="nav-logo-img">
+            <span class="nav-logo-text">Даян</span>
+        </a>
+
+        <!-- Ссылки справа -->
+        <div class="nav-links">
+            <a href="даян1.html">Главная</a>
+            <a href="info.html">О Ресторане</a>
+            <a href="menu.html">Меню</a>
+            <a href="cabins.html">Кабинки</a>
+            <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️</button>
+        </div>
+    </nav>
+
+    <h1>Список залов и кабинок</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Площадь (м²)</th>
+                <th>Вместимость</th>
+                <th>Фото</th>
+                <th>Запись</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="id-column">1</td><td class="hall-name">Восточная</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="восточная.jpg" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=1" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">2</td><td class="hall-name">Премиум</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="премиум.jpg" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=2" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">3</td><td class="hall-name">Этно</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=3" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">4</td><td class="hall-name">Хай-тек</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=4" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">5</td><td class="hall-name">Банкетный зал</td><td>150.00 м²</td><td>Мест: <span class="capacity-badge">80</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=5" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">6</td><td class="hall-name">VIP Classic</td><td>70.00 м²</td><td>Мест: <span class="capacity-badge">35</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=6" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">7</td><td class="hall-name">Пишпек</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=7" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">8</td><td class="hall-name">Азия</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=8" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">9</td><td class="hall-name">Весенний</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=9" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">10</td><td class="hall-name">Скандинавский</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=10" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">11</td><td class="hall-name">Дипломат</td><td>38.00 м²</td><td>Мест: <span class="capacity-badge">20</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=11" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">12</td><td class="hall-name">Кыргызстан</td><td>45.00 м²</td><td>Мест: <span class="capacity-badge">25</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=12" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">13</td><td class="hall-name">Алмаз</td><td>24.00 м²</td><td>Мест: <span class="capacity-badge">12</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=13" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">14</td><td class="hall-name">Италия</td><td>24.00 м²</td><td>Мест: <span class="capacity-badge">12</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=14" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">15</td><td class="hall-name">Самарканд</td><td>24.00 м²</td><td>Мест: <span class="capacity-badge">12</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=15" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">16</td><td class="hall-name">Национальная</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=16" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">17</td><td class="hall-name">Арабская</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=17" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">18</td><td class="hall-name">Европа</td><td>36.00 м²</td><td>Мест: <span class="capacity-badge">18</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=18" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">19</td><td class="hall-name">Аристократ</td><td>40.00 м²</td><td>Мест: <span class="capacity-badge">22</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=19" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">20</td><td class="hall-name">Этно II</td><td>24.00 м²</td><td>Мест: <span class="capacity-badge">12</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=20" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">21</td><td class="hall-name">Версаль</td><td>24.00 м²</td><td>Мест: <span class="capacity-badge">12</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=21" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">22</td><td class="hall-name">Изумруд</td><td>24.00 м²</td><td>Мест: <span class="capacity-badge">12</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=22" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">23</td><td class="hall-name">VIP Classic II</td><td>30.00 м²</td><td>Мест: <span class="capacity-badge">16</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=23" class="book-btn">Забронировать</a></td></tr>
+            <tr><td class="id-column">24</td><td class="hall-name">Прованс</td><td>36.00 м²</td><td>Мест: <span class="capacity-badge">18</span></td><td><a href="#" class="view-btn">👁 Посмотреть фото</a></td><td><a href="booking.html?id=24" class="book-btn">Забронировать</a></td></tr>
+        </tbody>
+    </table>
+
+    <footer>
+        <p>Бишкек, ул. Асаналиева, 67 | +996 500 28 22 22</p>
+        <p style="margin-top:15px;">
+            <a href="https://www.instagram.com/dayan_chaihana" target="_blank"
+               style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:#c5a059; font-size:1rem; transition:0.3s;"
+               onmouseover="this.style.color='#f1d397'"
+               onmouseout="this.style.color='#c5a059'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#f09433"/>
+                            <stop offset="25%" style="stop-color:#e6683c"/>
+                            <stop offset="50%" style="stop-color:#dc2743"/>
+                            <stop offset="75%" style="stop-color:#cc2366"/>
+                            <stop offset="100%" style="stop-color:#bc1888"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="url(#ig)"/>
+                    <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8" fill="none"/>
+                    <circle cx="17.2" cy="6.8" r="1.2" fill="white"/>
+                </svg>
+                @dayan_chaihana
+            </a>
+        </p>
+        <p style="margin-top:8px; color:#444; font-size:0.85rem;">&copy; 2026 Ресто-чайхана Даян</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

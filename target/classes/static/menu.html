@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню | Ресто-чайхана Даян</title>
+    <style>
+        :root { --gold: #c5a059; --cream: #fffdf5; --dark: #121212; --text: #333; }
+        body { margin: 0; font-family: 'Georgia', serif; background-color: var(--cream); color: var(--text); padding-bottom: 100px; }
+        nav { background-color: var(--cream); padding: 20px 0; text-align: center; border-bottom: 1px solid rgba(197,160,89,0.3); position: sticky; top: 0; z-index: 1000; }
+        nav a { color: var(--text); text-decoration: none; margin: 0 15px; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .category-title { color: var(--gold); text-align: center; font-size: 2rem; margin: 50px 0 25px; text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid var(--gold); display: block; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .menu-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #eee; display: flex; flex-direction: column; }
+        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(197,160,89,0.2); }
+        .menu-card img { width: 100%; height: 200px; object-fit: cover; background-color: #f0f0f0; }
+        .card-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-info h3 { margin: 0 0 10px; font-size: 1.2rem; color: var(--dark); }
+        .price-tag { color: var(--gold); font-weight: bold; font-size: 1.3rem; margin-top: 10px; }
+        .controls { margin: 20px; }
+        .controls button { margin: 5px; padding: 8px 16px; border: 1px solid var(--gold); background: white; color: var(--text); cursor: pointer; border-radius: 5px; font-family: 'Georgia', serif; transition: 0.2s; }
+        .controls button:hover { background: var(--gold); color: white; }
+        .btn-order { display: inline-block; background: linear-gradient(135deg, #e6c278, #c5a059, #b38f4d); color: white; text-align: center; padding: 15px 40px; border-radius: 8px; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; cursor: pointer; border: none; transition: 0.3s; }
+        .btn-order:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(197,160,89,0.4); }
+        #loading { text-align: center; padding: 40px; color: var(--gold); font-size: 1.2rem; }
+        footer { background: var(--dark); color: white; padding: 40px; text-align: center; margin-top: 80px; }
+        .theme-btn { position: fixed; top: 10px; right: 20px; background: none; border: 1px solid #c5a059; border-radius: 50%; width: 35px; height: 35px; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; z-index: 1000; }
+
+        /* --- КНОПКА ДОБАВИТЬ В КОРЗИНУ --- */
+        .add-to-cart {
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            background: linear-gradient(135deg, #c5a059, #a68442);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .add-to-cart:hover { background: #1a1a1a; color: #c5a059; }
+        .add-to-cart.added { background: #28a745; }
+
+        /* --- КОРЗИНА --- */
+        .cart-bar {
+            position: fixed;
+            bottom: -120px;
+            left: 0; right: 0;
+            background: linear-gradient(135deg, #1a1a1a, #2a2118);
+            border-top: 2px solid var(--gold);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999;
+            transition: bottom 0.4s ease;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cart-bar.visible { bottom: 0; }
+        .cart-info { color: white; font-size: 1rem; }
+        .cart-info span { color: var(--gold); font-weight: bold; font-size: 1.2rem; }
+        .cart-actions { display: flex; gap: 10px; }
+        .cart-btn-order {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #c5a059, #a68442);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .cart-btn-order:hover { background: white; color: var(--gold); }
+        .cart-btn-clear {
+            padding: 12px 20px;
+            background: transparent;
+            color: #888;
+            border: 1px solid #555;
+            border-radius: 25px;
+            font-family: 'Georgia', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .cart-btn-clear:hover { border-color: #ff4d4d; color: #ff4d4d; }
+
+        /* --- ТЁМНАЯ ТЕМА --- */
+        body.dark-mode { background-color: #1a1a1a; color: #f5f5f5; }
+        body.dark-mode nav { background-color: #121212; }
+        body.dark-mode nav a { color: #ccc; }
+        body.dark-mode .menu-card { background: #2a2118; border-color: #c5a059; }
+        body.dark-mode .card-info h3 { color: #f5f5f5; }
+        body.dark-mode .controls button { background: #2a2118; color: #f5f5f5; border-color: #c5a059; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="даян1.html">Главная</a>
+    <a href="info.html">О Ресторане</a>
+    <a href="menu.html">Меню</a>
+    <a href="cabins.html">Кабинки</a>
+</nav>
+
+<div class="container">
+    <div class="controls">
+        <h3 onclick="toggleCatalog()" style="cursor:pointer; display:inline-block; border-bottom:2px solid var(--gold); padding-bottom:5px;">
+            Каталог <span id="catalogArrow">▶</span>
+        </h3>
+        <div id="catalogContent" style="display:none; margin-top:10px;">
+            <button onclick="showAll()">Показать всё</button>
+            <button onclick="filterByCategory('Салаты')">Салаты</button>
+            <button onclick="filterByCategory('Супы')">Супы</button>
+            <button onclick="filterByCategory('Рыба')">Рыба</button>
+            <button onclick="filterByCategory('Закуски')">Закуски</button>
+            <button onclick="filterByCategory('Роллы')">Роллы</button>
+            <button onclick="filterByCategory('На компанию')">На компанию</button>
+            <div style="margin-top:10px;">
+                <button onclick="sortByPrice()" style="border-style:dashed;">Сортировать по цене ↑</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="text-align:center; margin: 20px 0;">
+    <button class="btn-order" onclick="toggleFullMenu()" id="viewBtn">Просмотреть всё меню</button>
+</div>
+
+<div id="loading">Загрузка меню...</div>
+<div id="menu-display" class="container" style="display:none;"></div>
+
+<!-- КОРЗИНА -->
+<div class="cart-bar" id="cartBar">
+    <div class="cart-info">
+        🛒 В корзине: <span id="cartCount">0</span> блюд на <span id="cartTotal">0</span> сом
+    </div>
+    <div class="cart-actions">
+        <button class="cart-btn-clear" onclick="clearCart()">Очистить</button>
+        <button class="cart-btn-order" onclick="sendOrderToWhatsApp()">Заказать в WhatsApp →</button>
+    </div>
+</div>
+<footer>
+    <p>Бишкек, ул. Асаналиева, 67 | +996 500 28 22 22</p>
+    <p style="margin-top:15px;">
+        <a href="https://www.instagram.com/dayan_chaihana" target="_blank"
+           style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:#c5a059; font-size:1rem; transition:0.3s;"
+           onmouseover="this.style.color='#f1d397'"
+           onmouseout="this.style.color='#c5a059'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#f09433"/>
+                        <stop offset="25%" style="stop-color:#e6683c"/>
+                        <stop offset="50%" style="stop-color:#dc2743"/>
+                        <stop offset="75%" style="stop-color:#cc2366"/>
+                        <stop offset="100%" style="stop-color:#bc1888"/>
+                    </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="url(#ig)"/>
+                <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8" fill="none"/>
+                <circle cx="17.2" cy="6.8" r="1.2" fill="white"/>
+            </svg>
+            @dayan_chaihana
+        </a>
+    </p>
+    <p style="margin-top:8px; color:#444; font-size:0.85rem;">&copy; 2026 Ресто-чайхана Даян</p>
+</footer>
+
+
+<script>
+    const API = 'http://localhost:8081/api/dishes';
+    let allDishes = [];
+    let menuVisible = false;
+    let cart = {}; // { dishId: { name, price, qty } }
+
+    async function loadMenu() {
+        try {
+            const response = await fetch(`${API}/list`);
+            if (!response.ok) throw new Error('Сервер не отвечает');
+            allDishes = await response.json();
+            document.getElementById('loading').style.display = 'none';
+            renderMenu(allDishes);
+        } catch (error) {
+            document.getElementById('loading').innerHTML =
+                '<p style="color:red;">❌ Не удалось загрузить меню.<br>Убедитесь, что Spring Boot запущен на порту 8081!</p>';
+        }
+    }
+
+    function renderMenu(data) {
+        const container = document.getElementById('menu-display');
+        container.style.display = 'block';
+        const categories = [...new Set(data.map(d => d.category))];
+        let html = '';
+        categories.forEach(cat => {
+            const items = data.filter(d => d.category === cat);
+            html += `<h2 class="category-title">${cat}</h2><div class="menu-grid">`;
+            items.forEach(item => {
+                const inCart = cart[item.id];
+                html += `
+                    <div class="menu-card">
+                        <img src="${item.img}" onerror="this.src='https://via.placeholder.com/280x200?text=DAYAN'" alt="${item.name}">
+                        <div class="card-info">
+                            <small style="color:#888;">${item.category}</small>
+                            <h3>${item.name}</h3>
+                            <span class="price-tag">${item.price} сом</span>
+                            <button class="add-to-cart ${inCart ? 'added' : ''}" onclick="addToCart(${item.id}, '${item.name.replace(/'/g,"\\'")}', ${item.price})">
+                                ${inCart ? `✅ В корзине (${inCart.qty})` : '+ Добавить в заказ'}
+                            </button>
+                        </div>
+                    </div>`;
+            });
+            html += '</div>';
+        });
+        container.innerHTML = html;
+    }
+
+    function addToCart(id, name, price) {
+        if (cart[id]) {
+            cart[id].qty++;
+        } else {
+            cart[id] = { name, price, qty: 1 };
+        }
+        updateCartBar();
+        renderMenu(getCurrentData());
+    }
+
+    function getCurrentData() {
+        const cat = document.querySelector('.category-title');
+        return allDishes; // всегда рендерим всё, фильтр применяется отдельно
+    }
+
+    function updateCartBar() {
+        const items = Object.values(cart);
+        const totalQty = items.reduce((s, i) => s + i.qty, 0);
+        const totalPrice = items.reduce((s, i) => s + i.price * i.qty, 0);
+        document.getElementById('cartCount').innerText = totalQty;
+        document.getElementById('cartTotal').innerText = totalPrice;
+        document.getElementById('cartBar').classList.toggle('visible', totalQty > 0);
+    }
+
+    function clearCart() {
+        cart = {};
+        updateCartBar();
+        renderMenu(allDishes);
+    }
+
+    function sendOrderToWhatsApp() {
+        const items = Object.values(cart);
+        if (!items.length) return;
+
+        let text = 'Здравствуйте! Хочу сделать заказ из меню:%0A%0A';
+        items.forEach(item => {
+            text += `▪ ${item.name} x${item.qty} = ${item.price * item.qty} сом%0A`;
+        });
+        const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+        text += `%0A*Итого: ${total} сом*`;
+
+        window.open(`https://wa.me/996500282222?text=${text}`, '_blank');
+    }
+
+    function showAll() { renderMenu(allDishes); }
+    function filterByCategory(cat) { renderMenu(allDishes.filter(d => d.category === cat)); }
+    function sortByPrice() { renderMenu([...allDishes].sort((a, b) => a.price - b.price)); }
+
+    function toggleCatalog() {
+        const content = document.getElementById('catalogContent');
+        const arrow = document.getElementById('catalogArrow');
+        const isOpen = content.style.display === 'block';
+        content.style.display = isOpen ? 'none' : 'block';
+        arrow.innerText = isOpen ? '▶' : '▼';
+    }
+
+    function toggleFullMenu() {
+        const menu = document.getElementById('menu-display');
+        const btn = document.getElementById('viewBtn');
+        menuVisible = !menuVisible;
+        menu.style.display = menuVisible ? 'block' : 'none';
+        btn.innerText = menuVisible ? 'Скрыть меню' : 'Просмотреть всё меню';
+        if (menuVisible) menu.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.onload = loadMenu;
+</script>
+<button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️</button>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея DAYAN</title>
+    <style>
+        :root {
+            --gold: #c5a059;
+            --cream: #fffdf5;
+            --dark: #121212;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--dark);
+            /* Темный фон подчеркивает сочность фото */
+            color: var(--cream);
+        }
+
+        header {
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .back-link {
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 0.7;
+        }
+
+        h1 {
+            color: var(--gold);
+            font-size: 2.5rem;
+            margin: 10px 0;
+            letter-spacing: 3px;
+        }
+
+        /* СЕТКА ГАЛЕРЕИ */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: 300px;
+            /* Фиксированная высота для порядка */
+            gap: 20px;
+        }
+
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            cursor: pointer;
+        }
+
+        /* Каждое второе фото сделаем шире для красоты */
+        .photo-item:nth-child(3n) {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+            /* Эффект приближения */
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .photo-item:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 253, 245, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 600px) {
+            .gallery-container {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 250px;
+            }
+
+            .photo-item:nth-child(3n) {
+                grid-row: span 1;
+            }
+        }
+        .theme-btn {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    background: none;
+    border: 1px solid #c5a059;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+body.dark-mode {
+    background-color: #1a1a1a;
+}
+
+body.dark-mode header {
+    background-color: #121212;
+}
+body.light-mode {
+    background-color: #fffdf5;
+    color: #333;
+}
+
+body.light-mode header {
+    background-color: #fffdf5;
+}
+
+body.light-mode h1 {
+    color: #c5a059;
+}
+
+body.light-mode .back-link {
+    color: #c5a059;
+}
+
+body.light-mode footer {
+    color: #555;
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="даян1.html" class="back-link">← Вернуться на главную</a>
+        <h1>Атмосфера DAYAN</h1>
+        <p style="font-style: italic; color: #888;">Вдохновение в каждой детали</p>
+    </header>
+
+    <div class="gallery-container">
+        <div class="photo-item">
+            <img src="vnutr.jpg.jpeg" alt="Интерьер Даян">
+            <div class="photo-overlay">Зал Чайханы</div>
+        </div>
+
+        <div class="photo-item">
+            <img src="cabins.jpg.jpeg" alt="Блюдо Даян">
+            <div class="photo-overlay">Наши шедевры</div>
+        </div>
+
+        <div class="photo-item">
+            <img src="noch.jpg.jpeg" alt="Интерьер Даян">
+            <div class="photo-overlay">Уютные кабинки</div>
+        </div>
+
+        <div class="photo-item">
+            <img src="ruba.jpg  " alt="Плов Даян">
+            <div class="photo-overlay">Традиции вкуса</div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ресто-чайхана Даян. Фотографии защищены авторским правом.</p>
+    </footer>
+<button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️</button>
+<script src="main.js"></script>
+</body>
+
+</html>

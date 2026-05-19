@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой график | Даян</title>
+    <style>
+        :root { --gold: #c5a059; --cream: #fffdf5; --dark: #1a1a1a; }
+        body { margin: 0; font-family: Georgia, serif; background: var(--cream); color: #333; }
+        nav { background: var(--dark); padding: 15px 30px; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        nav a, nav button { color: var(--gold); text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 14px; background: none; border: none; cursor: pointer; font-family: inherit; }
+        nav button:hover { text-decoration: underline; }
+        .box { background: white; margin: 20px auto; padding: 25px; width: 95%; max-width: 900px; border-radius: 15px; border: 1px solid #eee5d3; }
+        h1 { color: var(--gold); margin: 0 0 5px; }
+        .welcome { color: #666; margin-bottom: 20px; }
+        h2 { color: var(--dark); font-size: 1.1rem; border-bottom: 1px solid #eee5d3; padding-bottom: 8px; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th { background: var(--dark); color: var(--gold); padding: 10px; text-align: left; font-size: 13px; }
+        td { padding: 10px; border-bottom: 1px solid #eee; }
+        .empty { text-align: center; color: #888; padding: 20px; font-style: italic; }
+        .badge { display: inline-block; background: #fdf6e3; color: #a68442; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="даян1.html">← На главную</a>
+    <span style="color:#c5a059;font-weight:bold;">📅 Мой график</span>
+    <button onclick="logout()">Выйти</button>
+</nav>
+
+<div class="box">
+    <h1 id="title">Мой график</h1>
+    <p class="welcome" id="welcome"></p>
+
+    <h2>Конкретные смены (дата и время)</h2>
+    <div id="shifts-msg" class="empty">Загрузка...</div>
+    <table id="tbl-shifts" style="display:none">
+        <thead><tr><th>Дата</th><th>Кабинка</th><th>Начало</th><th>Конец</th><th>Примечание</th></tr></thead>
+        <tbody id="body-shifts"></tbody>
+    </table>
+
+    <h2 style="margin-top:30px">Постоянное расписание (по дням недели)</h2>
+    <div id="weekly-msg" class="empty">Загрузка...</div>
+    <table id="tbl-weekly" style="display:none">
+        <thead><tr><th>День</th><th>Кабинка</th><th>Смена</th></tr></thead>
+        <tbody id="body-weekly"></tbody>
+    </table>
+</div>
+
+<script>
+const API_SHIFTS = 'http://localhost:8081/api/work-shifts';
+const API_SCH = 'http://localhost:8081/api/schedules';
+
+const staffId = sessionStorage.getItem('waiterStaffId');
+const staffName = sessionStorage.getItem('waiterName');
+
+if (!staffId) {
+    window.location.assign('waiter-login.html');
+}
+
+document.getElementById('welcome').innerText = staffName
+    ? `Здравствуйте, ${staffName}!`
+    : '';
+
+function logout() {
+    sessionStorage.removeItem('waiterStaffId');
+    sessionStorage.removeItem('waiterName');
+    sessionStorage.removeItem('waiterRole');
+    window.location.assign('waiter-login.html');
+}
+
+function formatDate(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function formatTime(t) {
+    return (t || '').substring(0, 5);
+}
+
+async function loadShifts() {
+    const msg = document.getElementById('shifts-msg');
+    const tb = document.getElementById('body-shifts');
+    const tbl = document.getElementById('tbl-shifts');
+    try {
+        const res = await fetch(`${API_SHIFTS}/my?staffId=${staffId}`);
+        const rows = await res.json();
+        tb.innerHTML = '';
+        if (!rows.length) {
+            msg.innerText = 'Пока нет назначенных смен на ближайшие даты. Администратор добавит их в админке.';
+            msg.style.display = 'block';
+            tbl.style.display = 'none';
+            return;
+        }
+        msg.style.display = 'none';
+        rows.forEach(r => {
+            tb.innerHTML += `<tr>
+                <td>${formatDate(r.workDate)}</td>
+                <td><span class="badge">${r.hallName || r.hallId}</span></td>
+                <td>${formatTime(r.startTime)}</td>
+                <td>${formatTime(r.endTime)}</td>
+                <td>${r.notes || '—'}</td>
+            </tr>`;
+        });
+        tbl.style.display = 'table';
+    } catch {
+        msg.innerText = 'Не удалось загрузить смены. Запустите Spring Boot.';
+    }
+}
+
+async function loadWeekly() {
+    const msg = document.getElementById('weekly-msg');
+    const tb = document.getElementById('body-weekly');
+    const tbl = document.getElementById('tbl-weekly');
+    try {
+        const res = await fetch(`${API_SCH}/by-staff?staffId=${staffId}`);
+        const rows = await res.json();
+        tb.innerHTML = '';
+        if (!rows.length) {
+            msg.innerText = 'Постоянное расписание пока не назначено.';
+            msg.style.display = 'block';
+            tbl.style.display = 'none';
+            return;
+        }
+        msg.style.display = 'none';
+        rows.forEach(r => {
+            tb.innerHTML += `<tr>
+                <td>${r.dayOfWeek}</td>
+                <td><span class="badge">${r.hallName || r.hallId}</span></td>
+                <td>${r.shift || '—'}</td>
+            </tr>`;
+        });
+        tbl.style.display = 'table';
+    } catch {
+        msg.innerText = 'Не удалось загрузить расписание.';
+    }
+}
+
+loadShifts();
+loadWeekly();
+</script>
+<script src="main.js"></script>
+</body>
+</html>

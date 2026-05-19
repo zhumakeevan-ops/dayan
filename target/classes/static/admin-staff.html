@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Персонал | Даян</title>
+    <script src="admin-auth.js"></script>
+    <style>
+        body { background:#fdfaf0; font-family:Georgia,serif; margin:0; color:#333; }
+        nav { background:#1a1a1a; padding:15px 30px; border-bottom:2px solid #c5a059; display:flex; justify-content:space-between; }
+        nav a { color:#c5a059; text-decoration:none; font-weight:bold; text-transform:uppercase; font-size:14px; }
+        .box { background:white; margin:20px auto; padding:25px; width:95%; max-width:1200px; border-radius:15px; border:1px solid #eee5d3; }
+        h1 { color:#c5a059; text-align:center; }
+        table { width:100%; border-collapse:collapse; margin-top:15px; }
+        th { background:#1a1a1a; color:#c5a059; padding:10px; text-align:left; font-size:13px; }
+        td { padding:10px; border-bottom:1px solid #eee; vertical-align:middle; }
+        input, select { padding:6px; margin:3px; border:1px solid #ddd; border-radius:4px; font-family:Georgia,serif; }
+        .btn { background:#c5a059; color:white; border:none; padding:8px 14px; border-radius:5px; cursor:pointer; font-weight:bold; }
+        .btn-del { background:#ff4d4d; }
+        .btn-tg { background:#229ed9; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; font-size:0.85rem; }
+        #msg { display:none; text-align:center; padding:10px; margin:10px 0; border-radius:5px; }
+        .login-badge { background:#f0f8e8; color:#3a7d1e; padding:3px 8px; border-radius:4px; font-family:monospace; font-size:0.85rem; font-weight:bold; }
+        .tg-badge { background:#e8f4fd; color:#229ed9; padding:3px 8px; border-radius:4px; font-family:monospace; font-size:0.85rem; }
+        .no-val { color:#bbb; font-style:italic; font-size:0.85rem; }
+        .tg-hint { background:#e8f4fd; border:1px solid #229ed9; border-radius:10px; padding:15px 20px; margin-bottom:20px; font-size:0.9rem; line-height:1.6; }
+        .tg-hint strong { color:#229ed9; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="admin.html">← Назад</a>
+    <span style="color:#c5a059;font-weight:bold;">👥 Персонал и расписание</span>
+    <a href="даян1.html">На главную</a>
+</nav>
+
+<div class="box">
+    <h1>Сотрудники</h1>
+
+    <!-- Подсказка по Telegram -->
+    <div class="tg-hint">
+        <strong>📱 Как узнать Telegram Chat ID официанта:</strong><br>
+        1. Официант открывает бота в Telegram и пишет <code>/start</code><br>
+        2. Открой в браузере: <code>https://api.telegram.org/bot8089764518:AAEkdaPaJbvgsXpe_21XqxOPDD7QWtzoSoA/getUpdates</code><br>
+        3. Найди <code>"id": 123456789</code> рядом с именем официанта — это его Chat ID<br>
+        4. Введи этот ID в поле Telegram ID рядом с его именем и нажми 💾
+    </div>
+
+    <div id="msg"></div>
+    <p>
+        <input id="n-name" placeholder="ФИО" style="width:200px">
+        <input id="n-role" placeholder="Должность" style="width:130px">
+        <input id="n-dept" placeholder="Отдел" style="width:160px">
+        <input id="n-birth" type="number" placeholder="Год рожд." style="width:90px">
+        <input id="n-exp" type="number" placeholder="Стаж" style="width:70px">
+        <select id="n-gender"><option value="">Пол</option><option>Муж</option><option>Жен</option></select>
+        <button class="btn" onclick="addStaff()">Добавить</button>
+    </p>
+    <div id="load-staff">Загрузка...</div>
+    <table id="tbl-staff" style="display:none">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>ФИО</th>
+                <th>Должность</th>
+                <th>Отдел</th>
+                <th>🔑 Логин</th>
+                <th>🔒 Пароль</th>
+                <th>📱 Telegram ID</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="body-staff"></tbody>
+    </table>
+</div>
+
+<div class="box">
+    <h1>Расписание (дежурства по кабинкам)</h1>
+    <p>
+        <select id="s-staff"></select>
+        <select id="s-hall"></select>
+        <select id="s-day">
+            <option>Понедельник</option><option>Вторник</option><option>Среда</option>
+            <option>Четверг</option><option>Пятница</option><option>Суббота</option><option>Воскресенье</option>
+        </select>
+        <select id="s-shift"><option value="">Смена</option><option>День</option><option>Вечер</option></select>
+        <button class="btn" onclick="addSchedule()">Добавить смену</button>
+    </p>
+    <table id="tbl-sch" style="display:none">
+        <thead><tr><th>Сотрудник</th><th>Кабинка</th><th>День</th><th>Смена</th><th></th></tr></thead>
+        <tbody id="body-sch"></tbody>
+    </table>
+</div>
+
+<div class="box">
+    <h1>Журнал смен (дата и время)</h1>
+    <p style="font-size:0.9rem; color:#888;">📱 При добавлении смены официант получит уведомление в Telegram (если указан Chat ID)</p>
+    <p>
+        <select id="w-staff"></select>
+        <select id="w-hall"></select>
+        <input id="w-date" type="date">
+        <input id="w-start" type="time" value="10:00">
+        <input id="w-end" type="time" value="22:00">
+        <input id="w-notes" placeholder="Примечание" style="width:140px">
+        <button class="btn" onclick="addWorkShift()">Добавить</button>
+    </p>
+    <table id="tbl-work" style="display:none">
+        <thead><tr><th>Дата</th><th>Сотрудник</th><th>Кабинка</th><th>Время</th><th>Примечание</th><th></th></tr></thead>
+        <tbody id="body-work"></tbody>
+    </table>
+</div>
+
+<script>
+const API_STAFF = 'http://localhost:8081/api/staff';
+const API_SCH = 'http://localhost:8081/api/schedules';
+const API_HALLS = 'http://localhost:8081/api/halls';
+const API_WORK = 'http://localhost:8081/api/work-shifts';
+let staffList = [], hallList = [];
+
+function showMsg(t, ok) {
+    const m = document.getElementById('msg');
+    m.style.display = 'block';
+    m.style.background = ok ? '#d4edda' : '#f8d7da';
+    m.innerText = t;
+    setTimeout(() => m.style.display = 'none', 3000);
+}
+
+async function loadStaff() {
+    try {
+        const res = await fetch(API_STAFF + '/list');
+        staffList = await res.json();
+        const tb = document.getElementById('body-staff');
+        tb.innerHTML = '';
+        staffList.forEach((s, i) => {
+            const loginCell = s.login ? `<span class="login-badge">${s.login}</span>` : `<span class="no-val">нет</span>`;
+            const passCell = s.password ? `<span class="login-badge">${s.password}</span>` : `<span class="no-val">—</span>`;
+            const tgCell = s.telegramChatId ? `<span class="tg-badge">${s.telegramChatId}</span>` : `<span class="no-val">не указан</span>`;
+            tb.innerHTML += `<tr>
+                <td style="color:#aaa;font-size:0.85rem;">${i + 1}</td>
+                <td><strong>${s.fullName}</strong></td>
+                <td>${s.role}</td>
+                <td>${s.department}</td>
+                <td>${loginCell}</td>
+                <td>${passCell}</td>
+                <td>
+                    ${tgCell}
+                    <br>
+                    <input type="number" id="tg-${s.id}" placeholder="Chat ID" style="width:120px;margin-top:5px;">
+                    <button class="btn-tg" onclick="saveTelegram(${s.id})">💾</button>
+                </td>
+                <td><button class="btn btn-del" onclick="delStaff(${s.id})">🗑</button></td>
+            </tr>`;
+        });
+        document.getElementById('load-staff').style.display = 'none';
+        document.getElementById('tbl-staff').style.display = 'table';
+        fillStaffSelect();
+    } catch { document.getElementById('load-staff').innerHTML = '❌ Запустите Spring Boot'; }
+}
+
+async function saveTelegram(id) {
+    const input = document.getElementById('tg-' + id);
+    const chatId = input.value.trim();
+    if (!chatId) { alert('Введите Chat ID'); return; }
+    const staff = staffList.find(s => s.id === id);
+    if (!staff) return;
+    const body = {
+        fullName: staff.fullName,
+        role: staff.role,
+        department: staff.department,
+        birthYear: staff.birthYear,
+        experienceYears: staff.experienceYears,
+        gender: staff.gender,
+        displayOrder: staff.displayOrder,
+        scrollLayout: staff.scrollLayout,
+        telegramChatId: parseInt(chatId)
+    };
+    const res = await fetch(API_STAFF + '/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+    if (res.ok) {
+        showMsg('✅ Telegram ID сохранён для ' + staff.fullName, true);
+        input.value = '';
+        loadStaff();
+    } else {
+        showMsg('❌ Ошибка сохранения', false);
+    }
+}
+
+function fillStaffSelect() {
+    const opts = staffList.map(s => `<option value="${s.id}">${s.fullName} (${s.role})</option>`).join('');
+    document.getElementById('s-staff').innerHTML = opts;
+    document.getElementById('w-staff').innerHTML = opts;
+}
+
+async function loadHalls() {
+    const res = await fetch(API_HALLS);
+    hallList = await res.json();
+    const opts = hallList.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
+    document.getElementById('s-hall').innerHTML = opts;
+    document.getElementById('w-hall').innerHTML = opts;
+}
+
+async function loadSchedules() {
+    const res = await fetch(API_SCH + '/full');
+    const rows = await res.json();
+    const tb = document.getElementById('body-sch');
+    tb.innerHTML = '';
+    rows.forEach(r => {
+        tb.innerHTML += `<tr>
+            <td>${r.staffName || r.staffId}</td>
+            <td>${r.hallName || r.hallId}</td>
+            <td>${r.dayOfWeek}</td>
+            <td>${r.shift || '-'}</td>
+            <td><button class="btn btn-del" onclick="delSch(${r.id})">🗑</button></td>
+        </tr>`;
+    });
+    if (rows.length) document.getElementById('tbl-sch').style.display = 'table';
+}
+
+async function addStaff() {
+    const body = {
+        fullName: document.getElementById('n-name').value.trim(),
+        role: document.getElementById('n-role').value.trim(),
+        department: document.getElementById('n-dept').value.trim(),
+        birthYear: parseInt(document.getElementById('n-birth').value) || null,
+        experienceYears: parseInt(document.getElementById('n-exp').value) || null,
+        gender: document.getElementById('n-gender').value || null,
+        scrollLayout: false
+    };
+    if (!body.fullName || !body.role || !body.department) { alert('Заполните ФИО, должность, отдел'); return; }
+    await fetch(API_STAFF + '/add', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    showMsg('Сотрудник добавлен', true);
+    loadStaff();
+}
+
+async function delStaff(id) {
+    if (!confirm('Удалить?')) return;
+    await fetch(API_STAFF + '/' + id, { method:'DELETE' });
+    loadStaff();
+}
+
+async function addSchedule() {
+    const body = {
+        staffId: parseInt(document.getElementById('s-staff').value),
+        hallId: parseInt(document.getElementById('s-hall').value),
+        dayOfWeek: document.getElementById('s-day').value,
+        shift: document.getElementById('s-shift').value || null
+    };
+    await fetch(API_SCH + '/add', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    showMsg('Смена добавлена', true);
+    loadSchedules();
+}
+
+async function delSch(id) {
+    if (!confirm('Удалить?')) return;
+    await fetch(API_SCH + '/' + id, { method:'DELETE' });
+    loadSchedules();
+}
+
+async function loadWorkShifts() {
+    const res = await fetch(API_WORK + '/full');
+    const rows = await res.json();
+    const tb = document.getElementById('body-work');
+    tb.innerHTML = '';
+    rows.forEach(r => {
+        const time = `${(r.startTime || '').substring(0,5)} – ${(r.endTime || '').substring(0,5)}`;
+        tb.innerHTML += `<tr>
+            <td>${r.workDate}</td>
+            <td>${r.staffName || r.staffId}</td>
+            <td>${r.hallName || r.hallId}</td>
+            <td>${time}</td>
+            <td>${r.notes || '-'}</td>
+            <td><button class="btn btn-del" onclick="delWork(${r.id})">🗑</button></td>
+        </tr>`;
+    });
+    document.getElementById('tbl-work').style.display = rows.length ? 'table' : 'none';
+}
+
+async function addWorkShift() {
+    const date = document.getElementById('w-date').value;
+    const start = document.getElementById('w-start').value;
+    const end = document.getElementById('w-end').value;
+    if (!date || !start || !end) { alert('Укажите дату и время'); return; }
+    const body = {
+        staffId: parseInt(document.getElementById('w-staff').value),
+        hallId: parseInt(document.getElementById('w-hall').value),
+        workDate: date,
+        startTime: start.length === 5 ? start + ':00' : start,
+        endTime: end.length === 5 ? end + ':00' : end,
+        notes: document.getElementById('w-notes').value.trim() || null
+    };
+    await fetch(API_WORK + '/add', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    showMsg('✅ Смена добавлена, уведомление отправлено!', true);
+    loadWorkShifts();
+}
+
+async function delWork(id) {
+    if (!confirm('Удалить смену?')) return;
+    await fetch(API_WORK + '/' + id, { method:'DELETE' });
+    loadWorkShifts();
+}
+
+window.onload = async () => {
+    document.getElementById('w-date').value = new Date().toISOString().slice(0, 10);
+    await loadStaff();
+    await loadHalls();
+    await loadSchedules();
+    await loadWorkShifts();
+};
+</script>
+<script src="main.js"></script>
+</body>
+</html>

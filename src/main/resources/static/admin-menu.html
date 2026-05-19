@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление меню | Даян</title>
+    <script src="admin-auth.js"></script>
+    <style>
+        body { background-color: #fdfaf0; font-family: 'Georgia', serif; margin: 0; display: flex; flex-direction: column; align-items: center; color: #333; }
+        nav { background: #1a1a1a; padding: 15px 30px; border-bottom: 2px solid #c5a059; width: 100%; text-align: center; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: #c5a059; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 14px; transition: 0.3s; }
+        nav a:hover { color: white; }
+        .admin-container { background: white; padding: 30px; margin-top: 30px; margin-bottom: 50px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); width: 95%; max-width: 1000px; border: 1px solid #eee5d3; }
+        h1 { color: #c5a059; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+        .filter-section { text-align: center; margin-bottom: 20px; }
+        select { padding: 8px; border-radius: 5px; border: 1px solid #c5a059; font-family: 'Georgia', serif; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background-color: #1a1a1a; color: #c5a059; padding: 12px; text-align: left; text-transform: uppercase; font-size: 13px; }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+        tr:hover { background-color: #f9f9f9; }
+        .price-input { width: 90px; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-weight: bold; }
+        .update-btn { background: #c5a059; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .update-btn:hover { background: #1a1a1a; color: #c5a059; }
+        .delete-btn { background: #ff4d4d; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .delete-btn:hover { background: #cc0000; }
+        .status-msg { text-align: center; padding: 10px; margin-bottom: 10px; border-radius: 5px; display: none; font-weight: bold; }
+        .category-tag { font-size: 11px; background: #eee5d3; padding: 3px 8px; border-radius: 10px; color: #666; }
+        .add-form { background: white; padding: 20px; margin-top: 20px; border-radius: 10px; border: 1px solid #c5a059; width: 95%; max-width: 1000px; box-sizing: border-box; }
+        .add-form input, .add-form select { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 5px; font-family: 'Georgia', serif; }
+        #loading { text-align: center; padding: 30px; color: #c5a059; }
+        .theme-btn { position: fixed; top: 10px; right: 20px; background: none; border: 1px solid #c5a059; border-radius: 50%; width: 35px; height: 35px; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; z-index: 1000; }
+        body.dark-mode { background-color: #1a1a1a; color: #f5f5f5; }
+        body.dark-mode nav { background-color: #121212; }
+        body.dark-mode .admin-container { background: #2a2118; border-color: #c5a059; color: #f5f5f5; }
+        body.dark-mode .add-form { background: #2a2118; color: #f5f5f5; }
+        body.dark-mode td { border-color: #3a3020; color: #f5f5f5; }
+        body.dark-mode tr:hover { background-color: #3a3020; }
+        body.dark-mode .price-input { background: #1a1a1a; color: #f5f5f5; border-color: #c5a059; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="admin.html">← Назад</a>
+    <span style="color: #c5a059; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">🍽️ Управление меню</span>
+    <a href="даян1.html">На главную</a>
+</nav>
+
+<div class="add-form">
+    <h3 style="color:#c5a059; margin-top:0;">➕ Добавить новое блюдо</h3>
+    <input type="text" id="new-name" placeholder="Название блюда" style="width:250px;">
+    <input type="number" id="new-price" placeholder="Цена (сом)" style="width:120px;">
+    <select id="new-category">
+        <option value="Салаты">Салаты</option>
+        <option value="Супы">Супы</option>
+        <option value="Рыба">Рыба</option>
+        <option value="Закуски">Закуски</option>
+        <option value="Роллы">Роллы</option>
+        <option value="На компанию">На компанию</option>
+    </select>
+    <input type="text" id="new-img" placeholder="Имя файла фото (необязательно)" style="width:200px;">
+    <button onclick="addNewDish()" class="update-btn" style="margin-left:10px;">Добавить в базу</button>
+</div>
+
+<div class="admin-container">
+    <h1>Управление ценами</h1>
+    <div id="status" class="status-msg"></div>
+    <div class="filter-section">
+        <label>Фильтр по категории: </label>
+        <select id="categoryFilter" onchange="filterTable()">
+            <option value="all">Все категории</option>
+            <option value="Салаты">Салаты</option>
+            <option value="Супы">Супы</option>
+            <option value="Рыба">Рыба</option>
+            <option value="Закуски">Закуски</option>
+            <option value="Роллы">Роллы</option>
+            <option value="На компанию">На компанию</option>
+        </select>
+    </div>
+    <div id="loading">Загрузка данных из базы...</div>
+    <table id="menuTable" style="display:none;">
+        <thead>
+            <tr>
+                <th>Название блюда</th>
+                <th>Категория</th>
+                <th>Цена (сом)</th>
+                <th>Действие</th>
+                <th>Удалить</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+    const API = 'http://localhost:8081/api/dishes';
+
+    async function loadDishes() {
+        try {
+            const res = await fetch(`${API}/list`);
+            if (!res.ok) throw new Error();
+            const dishes = await res.json();
+            renderTable(dishes);
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('menuTable').style.display = 'table';
+        } catch {
+            document.getElementById('loading').innerHTML = '<p style="color:red;">❌ Сервер не отвечает. Запустите Spring Boot проект!</p>';
+        }
+    }
+
+    function renderTable(dishes) {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        dishes.forEach(dish => {
+            tbody.innerHTML += `
+                <tr class="menu-item" data-category="${dish.category}">
+                    <td>${dish.name}</td>
+                    <td><span class="category-tag">${dish.category}</span></td>
+                    <td><input type="number" class="price-input" id="price-${dish.id}" value="${dish.price}"></td>
+                    <td><button class="update-btn" onclick="savePrice(${dish.id}, '${dish.name.replace(/'/g, "\\'")}')">OK</button></td>
+                    <td><button class="delete-btn" onclick="deleteDish(${dish.id})">🗑</button></td>
+                </tr>`;
+        });
+    }
+
+    async function savePrice(id, dishName) {
+        const newPrice = document.getElementById(`price-${id}`).value;
+        try {
+            const res = await fetch(`${API}/update-price?dishName=${encodeURIComponent(dishName)}&newPrice=${newPrice}`, { method: 'POST' });
+            const msg = await res.text();
+            showStatus(msg, res.ok ? '#d4edda' : '#f8d7da');
+        } catch { showStatus('❌ Ошибка соединения', '#f8d7da'); }
+    }
+
+    async function addNewDish() {
+        const name = document.getElementById('new-name').value.trim();
+        const price = parseInt(document.getElementById('new-price').value);
+        const category = document.getElementById('new-category').value;
+        const img = document.getElementById('new-img').value.trim() || 'https://via.placeholder.com/280x200?text=DAYAN';
+        if (!name || !price) { alert('Заполните название и цену!'); return; }
+        try {
+            const res = await fetch(`${API}/add`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, price, category, img }) });
+            if (res.ok) {
+                showStatus('✅ Блюдо добавлено!', '#d4edda');
+                document.getElementById('new-name').value = '';
+                document.getElementById('new-price').value = '';
+                document.getElementById('new-img').value = '';
+                loadDishes();
+            }
+        } catch { showStatus('❌ Ошибка соединения', '#f8d7da'); }
+    }
+
+    async function deleteDish(id) {
+        if (!confirm('Удалить блюдо?')) return;
+        try {
+            const res = await fetch(`${API}/${id}`, { method: 'DELETE' });
+            if (res.ok) { showStatus('✅ Блюдо удалено', '#d4edda'); loadDishes(); }
+        } catch { showStatus('❌ Ошибка', '#f8d7da'); }
+    }
+
+    function filterTable() {
+        const filter = document.getElementById('categoryFilter').value;
+        document.querySelectorAll('.menu-item').forEach(row => {
+            row.style.display = (filter === 'all' || row.dataset.category === filter) ? '' : 'none';
+        });
+    }
+
+    function showStatus(text, color) {
+        const s = document.getElementById('status');
+        s.style.display = 'block';
+        s.style.backgroundColor = color;
+        s.innerText = text;
+        setTimeout(() => s.style.display = 'none', 3000);
+    }
+
+    window.onload = loadDishes;
+</script>
+
+<button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️</button>
+<script src="main.js"></script>
+</body>
+</html>

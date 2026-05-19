@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Бронирование | Даян</title>
+    <style>
+        body {
+            background-color: #fdfaf0;
+            font-family: 'Georgia', serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+
+        nav {
+            background: #1a1a1a;
+            padding: 20px;
+            border-bottom: 2px solid #c5a059;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        nav a {
+            color: #c5a059;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .booking-container {
+            background: white;
+            padding: 40px;
+            margin-top: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #eee5d3;
+            text-align: center;
+        }
+
+        h1 {
+            color: #c5a059;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #c5a059;
+            box-shadow: 0 0 5px rgba(197, 160, 89, 0.3);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #c5a059 0%, #a68442 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            width: 100%;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #1a1a1a;
+            color: #c5a059;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            color: #c5a059;
+        }
+        .theme-btn {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    background: none;
+    border: 1px solid #c5a059;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+}
+
+body.dark-mode nav {
+    background-color: #121212;
+}
+
+body.dark-mode .booking-container {
+    background: #2a2118;
+    border-color: #c5a059;
+    color: #f5f5f5;
+}
+
+body.dark-mode label {
+    color: #ccc;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background: #1a1a1a;
+    color: #f5f5f5;
+    border-color: #c5a059;
+}
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="даян1.html">Главная</a>
+        <a href="info.html">Информация</a>
+        <a href="menu.html">Меню</a>
+        <a href="cabins.html">Кабинки</a>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">☀️</button>
+    </nav>
+
+    <div class="booking-container">
+        <h1>Забронировать зал</h1>
+
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" placeholder="Введите имя" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Номер телефона</label>
+                <input type="tel" id="phone" placeholder="+996 (___) __-__-__" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hall">Выберите зал или кабинку</label>
+                <select id="hall" required>
+                    <option value="" disabled selected>— Выберите вариант —</option>
+                    <option value="1">Восточная (16 мест)</option>
+                    <option value="2">Премиум (16 мест)</option>
+                    <option value="3">Этно (16 мест)</option>
+                    <option value="4">Хай-тек (16 мест)</option>
+                    <option value="5">Банкетный зал (80 мест)</option>
+                    <option value="6">VIP Classic (35 мест)</option>
+                    <option value="7">Пишпек (16 мест)</option>
+                    <option value="8">Азия (16 мест)</option>
+                    <option value="9">Весенний (16 мест)</option>
+                    <option value="10">Скандинавский (16 мест)</option>
+                    <option value="11">Дипломат (20 мест)</option>
+                    <option value="12">Кыргызстан (25 мест)</option>
+                    <option value="13">Алмаз (12 мест)</option>
+                    <option value="14">Италия (12 мест)</option>
+                    <option value="15">Самарканд (12 мест)</option>
+                    <option value="16">Национальная (16 мест)</option>
+                    <option value="17">Арабская (16 мест)</option>
+                    <option value="18">Европа (18 мест)</option>
+                    <option value="19">Аристократ (22 места)</option>
+                    <option value="20">Этно II (12 мест)</option>
+                    <option value="21">Версаль (12 мест)</option>
+                    <option value="22">Изумруд (12 мест)</option>
+                    <option value="23">VIP Classic II (16 мест)</option>
+                    <option value="24">Прованс (18 мест)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Дата и время</label>
+                <input type="datetime-local" id="date" required>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="sendToWhatsApp()">Подтвердить бронь</button>
+        </form>
+
+        <a href="cabins.html" class="back-link">← Вернуться к списку залов</a>
+    </div>
+
+    <script>
+        // 1. АВТО-ВЫБОР КАБИНКИ ИЗ URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const hallId = urlParams.get('id');
+
+        if (hallId) {
+            const selectElement = document.getElementById('hall');
+            if (selectElement) {
+                selectElement.value = hallId;
+            }
+        }
+
+        // 2. ФУНКЦИЯ ОТПРАВКИ В WHATSAPP
+        function sendToWhatsApp() {
+            // Получаем данные из формы
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const hallElement = document.getElementById('hall');
+            const hallName = hallElement.options[hallElement.selectedIndex].text;
+            const dateInput = document.getElementById('date').value;
+
+            // Простая валидация
+            if (!name || !phone || !dateInput || hallElement.value === "") {
+                alert("Пожалуйста, заполните все поля перед отправкой!");
+                return;
+            }
+
+            // Форматируем дату для красоты (убираем лишние символы T)
+            const formattedDate = dateInput.replace('T', ' ');
+
+            // Формируем текст сообщения
+            const text = `Здравствуйте! Хочу забронировать зал в "Даян":%0A%0A` +
+                `*Имя:* ${name}%0A` +
+                `*Телефон:* ${phone}%0A` +
+                `*Зал:* ${hallName}%0A` +
+                `*Дата и время:* ${formattedDate}`;
+
+            // Твой номер телефона в международном формате
+            const phoneNumber = "996500282222";
+
+            // Создаем ссылку
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
+
+            // Открываем WhatsApp
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>

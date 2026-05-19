@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход для сотрудников | Даян</title>
+    <style>
+        :root { --gold: #c5a059; --cream: #fffdf5; --dark: #1a1a1a; }
+        body { margin: 0; font-family: Georgia, serif; background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+        nav { background: var(--dark); padding: 15px 30px; border-bottom: 2px solid var(--gold); display: flex; justify-content: space-between; }
+        nav a { color: var(--gold); text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 14px; }
+        .wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px; }
+        .card { background: white; border: 2px solid var(--gold); border-radius: 15px; padding: 40px; width: 100%; max-width: 400px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        h1 { color: var(--gold); text-align: center; font-size: 1.4rem; margin-bottom: 8px; }
+        .sub { text-align: center; color: #666; margin-bottom: 25px; font-size: 0.95rem; }
+        label { display: block; margin-bottom: 6px; color: #555; font-size: 0.9rem; }
+        input { width: 100%; padding: 12px; margin-bottom: 18px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 1rem; box-sizing: border-box; }
+        input:focus { outline: none; border-color: var(--gold); }
+        .btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #c5a059, #a68442); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+        .btn:hover { background: var(--dark); }
+        .error { color: #c0392b; text-align: center; margin-bottom: 12px; display: none; font-size: 0.9rem; }
+        .hint { margin-top: 20px; padding: 12px; background: #fdf6e3; border-radius: 8px; font-size: 0.85rem; color: #666; line-height: 1.5; }
+        .hint strong { color: var(--gold); }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="даян1.html">← На главную</a>
+    <span style="color:#c5a059;font-weight:bold;">Мой график</span>
+</nav>
+
+<div class="wrap">
+    <div class="card">
+        <h1>Вход для сотрудников</h1>
+        <p class="sub">Официанты: посмотрите свои смены по кабинкам</p>
+        <div id="error" class="error">Неверный логин или пароль</div>
+        <label for="login">Логин</label>
+        <input id="login" type="text" placeholder="waiter1" autocomplete="username">
+        <label for="password">Пароль</label>
+        <input id="password" type="password" placeholder="••••••" autocomplete="current-password">
+        <button class="btn" onclick="submitLogin()">Войти</button>
+    </div>
+</div>
+
+<script>
+const API = 'http://localhost:8081/api/staff';
+
+async function submitLogin() {
+    const login = document.getElementById('login').value.trim();
+    const password = document.getElementById('password').value;
+    const err = document.getElementById('error');
+    err.style.display = 'none';
+    if (!login || !password) {
+        err.innerText = 'Введите логин и пароль';
+        err.style.display = 'block';
+        return;
+    }
+    try {
+        const res = await fetch(API + '/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ login, password })
+        });
+        if (!res.ok) {
+            err.innerText = 'Неверный логин или пароль';
+            err.style.display = 'block';
+            return;
+        }
+        const staff = await res.json();
+        sessionStorage.setItem('waiterStaffId', staff.id);
+        sessionStorage.setItem('waiterName', staff.fullName);
+        sessionStorage.setItem('waiterRole', staff.role);
+        window.location.assign('my-schedule.html');
+    } catch {
+        err.innerText = 'Сервер не отвечает. Запустите Spring Boot.';
+        err.style.display = 'block';
+    }
+}
+
+document.getElementById('password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') submitLogin();
+});
+</script>
+</body>
+</html>
