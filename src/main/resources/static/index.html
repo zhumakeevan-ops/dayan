@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYAN - Modern Restaurant & Online Ordering</title>
+    <link rel="stylesheet" href="style-new.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">🍽️ DAYAN</a>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="/menu">Меню</a></li>
+                <li><a href="/booking">Бронирование</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#" onclick="toggleCart()">🛒 Корзина</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>DAYAN</h1>
+            <p class="hero-subtitle">Modern restaurant & online ordering</p>
+            <div class="hero-buttons">
+                <a href="/menu" class="btn btn-primary">Заказать</a>
+                <a href="/booking" class="btn btn-secondary">Забронировать столик</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 3rem; color: var(--dark-text);">Почему DAYAN?</h2>
+            
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(255,138,0,0.1), rgba(255,107,53,0.1));">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🏆</div>
+                        <h3>Премиум качество</h3>
+                        <p>Лучшие ингредиенты и традиционные рецепты</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(255,138,0,0.1), rgba(255,107,53,0.1));">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставим ваш заказ за 30-45 минут</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(255,138,0,0.1), rgba(255,107,53,0.1));">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">👨‍🍳</div>
+                        <h3>Профессионалы</h3>
+                        <p>Опытные шефы готовят каждое блюдо с любовью</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(255,138,0,0.1), rgba(255,107,53,0.1));">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">💰</div>
+                        <h3>Справедливые цены</h3>
+                        <p>Отличное качество по разумным ценам</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(255,138,0,0.1), rgba(255,107,53,0.1));">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🌟</div>
+                        <h3>5★ Рейтинг</h3>
+                        <p>Благодарности от тысяч довольных клиентов</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div style="padding: 2rem; text-align: center; background: linear-gradient(135deg, rgba(255,138,0,0.1), rgba(255,107,53,0.1));">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+                        <h3>Программа лояльности</h3>
+                        <p>Собирайте бонусы и получайте награды</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СПЕЦИАЛЬНЫЕ ПРЕДЛОЖЕНИЯ -->
+    <section class="section" style="background: linear-gradient(135deg, rgba(255,138,0,0.05), rgba(255,107,53,0.05));">
+        <div class="container">
+            <h2 style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 2rem; color: var(--dark-text);">Специальные предложения</h2>
+            
+            <div class="menu-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="menu-card" style="border-top: 4px solid var(--accent-orange);">
+                    <div style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); color: white; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">-20%</div>
+                        <h3 style="color: white; margin: 0;">Скидка новичкам</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <p>Используйте код <strong>WELCOME20</strong> на первый заказ</p>
+                    </div>
+                </div>
+
+                <div class="menu-card" style="border-top: 4px solid var(--accent-orange);">
+                    <div style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); color: white; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎁</div>
+                        <h3 style="color: white; margin: 0;">Набор для компании</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <p>Закажите на 3 и более персон - бесплатная доставка</p>
+                    </div>
+                </div>
+
+                <div class="menu-card" style="border-top: 4px solid var(--accent-orange);">
+                    <div style="background: linear-gradient(135deg, var(--accent-orange), var(--accent-warm)); color: white; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⏰</div>
+                        <h3 style="color: white; margin: 0;">Happy Hour</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <p>Каждый день с 15:00 до 17:00 - 15% скидка на все</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="section" id="reviews">
+        <div class="container">
+            <h2 style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 3rem; color: var(--dark-text);">Отзывы клиентов</h2>
+            
+            <div class="menu-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="menu-card">
+                    <div style="padding: 2rem;">
+                        <div style="color: var(--accent-orange); font-size: 1.2rem; margin-bottom: 1rem;">★★★★★</div>
+                        <p style="font-style: italic; margin-bottom: 1rem;">"Лучший ресторан в городе! Еда невероятно вкусная, обслуживание на высоте. Спасибо!"</p>
+                        <strong style="color: var(--accent-orange);">Анна С.</strong>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div style="padding: 2rem;">
+                        <div style="color: var(--accent-orange); font-size: 1.2rem; margin-bottom: 1rem;">★★★★★</div>
+                        <p style="font-style: italic; margin-bottom: 1rem;">"Доставка быстрая, пища пришла горячей. Каждый раз заказываю с удовольствием!"</p>
+                        <strong style="color: var(--accent-orange);">Иван П.</strong>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div style="padding: 2rem;">
+                        <div style="color: var(--accent-orange); font-size: 1.2rem; margin-bottom: 1rem;">★★★★★</div>
+                        <p style="font-style: italic; margin-bottom: 1rem;">"Атмосфера отличная, цены справедливые. Рекомендую всем друзьям!"</p>
+                        <strong style="color: var(--accent-orange);">Мария К.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 1rem;">Готовы попробовать?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9;">Откройте для себя вкусы подлинной кухни</p>
+            <a href="/menu" class="btn btn-primary">Открыть меню</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 DAYAN Restaurant. Все права защищены.</p>
+        <p style="margin-top: 1rem;">
+            Тел: +7 (XXX) XXX-XX-XX | Email: info@dayan.com<br>
+            Адрес: ул. Примерная, 123, Город
+        </p>
+    </footer>
+
+    <!-- КОРЗИНА -->
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info">
+            <span id="cartCount">0</span> блюд в корзине • Сумма: <span id="cartTotal">0₽</span>
+        </div>
+        <div class="cart-actions">
+            <button class="cart-btn-order" onclick="placeOrder()">Заказать</button>
+            <button class="cart-btn-clear" onclick="clearCart()">Очистить</button>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Cart functions
+        function toggleCart() {
+            const cartBar = document.getElementById('cartBar');
+            cartBar.classList.toggle('visible');
+        }
+
+        function placeOrder() {
+            alert('Спасибо за заказ! Перенаправляем на оформление...');
+            // Redirect to order page
+            window.location.href = '/booking';
+        }
+
+        function clearCart() {
+            if (confirm('Вы уверены? Это очистит корзину.')) {
+                document.getElementById('cartCount').textContent = '0';
+                document.getElementById('cartTotal').textContent = '0₽';
+                document.getElementById('cartBar').classList.remove('visible');
+            }
+        }
+    </script>
+</body>
+</html>

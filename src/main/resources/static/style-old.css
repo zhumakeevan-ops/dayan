@@ -1,0 +1,823 @@
+/* ========================================
+   MODERN PREMIUM MINIMAL DESIGN
+   ======================================== */
+
+/* ИМПОРТ ШРИФТОВ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ */
+:root {
+    /* Основные цвета */
+    --primary-dark: #111111;
+    --secondary-dark: #1E1E1E;
+    --light: #F5F5F5;
+    --accent-orange: #FF8A00;
+    --accent-warm: #FF6B35;
+    --white: #FFFFFF;
+    
+    /* Дополнительные */
+    --warm-beige: #E8D5C4;
+    --dark-text: #1a1a1a;
+    --gold-accent: #d4af37;
+    
+    /* Тени */
+    --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.15);
+    --shadow-hard: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--white);
+    color: var(--dark-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* NAVBAR - СОВРЕМЕННЫЙ ДИЗАЙН */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav.scrolled {
+    background: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-medium);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-decoration: none;
+    letter-spacing: -1px;
+    transition: color 0.3s;
+}
+
+nav.scrolled .logo {
+    color: var(--white);
+}
+
+.logo:hover {
+    color: var(--accent-orange);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--dark-text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+nav.scrolled .nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-orange);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--accent-orange);
+}
+
+nav.scrolled .nav-links a:hover {
+    color: var(--accent-orange);
+}
+
+/* BURGER MENU */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+/* HEADER И LOGO BOX */
+header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+    color: var(--white);
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.logo-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.logo-placeholder {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.main-logo,
+.text-logo {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.logo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+/* КОНТЕЙНЕРЫ И ОСНОВНЫЕ БЛОКИ */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.section {
+    padding: 4rem 2rem;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    height: 80vh;
+    min-height: 600px;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="dots" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,138,0,0.05)"/></pattern></defs><rect width="1200" height="600" fill="url(%23dots)"/></svg>');
+    opacity: 0.5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: scaleInFade 0.8s ease-out;
+}
+
+@keyframes scaleInFade {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -2px;
+}
+
+.hero-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* КНОПКИ - СОВРЕМЕННЫЕ */
+.btn {
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-warm) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(255, 138, 0, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 138, 0, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+    color: var(--accent-orange);
+    transform: translateY(-3px);
+}
+
+/* КАРТОЧКИ МЕНЮ */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.menu-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hard);
+}
+
+.menu-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover .menu-card-image {
+    transform: scale(1.05);
+}
+
+.card-info {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-info h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-text);
+}
+
+.card-info p {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.price-tag {
+    color: var(--accent-orange);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.btn-add-cart {
+    background: var(--accent-orange);
+    color: var(--white);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-add-cart:hover {
+    background: var(--accent-warm);
+    transform: scale(1.05);
+}
+
+/* ГРИД СЕТКА (для администрации, охраны и т.д.) */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* ГОРИЗОНТАЛЬНЫЙ СКРОЛЛ (для официантов и творческого отдела) */
+.scroll-wrapper {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 20px;
+    padding: 20px 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    /* Плавность на iOS */
+    scrollbar-width: thin;
+    /* Тонкая полоса для Firefox */
+    scrollbar-color: var(--gold) transparent;
+}
+
+/* КАРТОЧКА СОТРУДНИКА */
+.staff-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-top: 4px solid var(--gold);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.staff-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Фиксация карточек внутри скролла */
+.scroll-wrapper .staff-card {
+    min-width: 260px !important;
+    max-width: 260px !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start;
+}
+
+.staff-card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.1rem;
+    color: var(--dark);
+    font-family: 'Georgia', serif;
+}
+
+.role {
+    color: var(--gold);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.info-line {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 3px 0;
+}
+
+.gender-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    margin-top: 10px;
+    background: #f4f4f4;
+    color: #555;
+}
+
+.card-number {
+    background: var(--gold);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Настройка полосы прокрутки */
+.scroll-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.scroll-wrapper::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+/* ЗОЛОТАЯ КНОПКА БРОНИРОВАНИЯ */
+.btn-booking {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 18px 50px;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 25px rgba(197, 160, 89, 0.4);
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 60px;
+}
+
+/* СТИЛЬ КНОПКИ БРОНИРОВАНИЯ */
+.book-btn {
+    background: linear-gradient(135deg, #f1d397 0%, #c5a059 50%, #a68442 100%);
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
+    border: none;
+    cursor: pointer;
+}
+
+.book-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(197, 160, 89, 0.5);
+    color: white;
+    filter: brightness(1.1);
+}
+
+/* Дополнительная колонка для кнопки */
+th:last-child,
+td:last-child {
+    text-align: center;
+}
+
+.btn-order {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-order:hover {
+    background: var(--gold);
+    color: white;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+}
+
+/* КОНТЕЙНЕР ДЛЯ ВЫРАВНИВАНИЯ ЗАГОЛОВКА И КНОПКИ */
+.title-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    /* Отступ между словом и кнопкой */
+    margin-bottom: 50px;
+    /* Отступ до карточек */
+}
+
+/* ОБНУЛЯЕМ ОТСТУП У ЗАГОЛОВКА, ЧТОБЫ ОН БЫЛ РОВНО С КНОПКОЙ */
+.title-wrapper h2 {
+    margin: 0;
+    font-size: 42px;
+    color: #ff8fa3;
+}
+
+/* КРАСИВАЯ, КНОПКА «ПРОБНО» */
+.btn-trial {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 30px;
+
+    /* Нежный розовый градиент */
+    background: linear-gradient(135deg, #ff8fa3 0%, #ff6b81 100%);
+    color: #0a0e17;
+    /* Темный текст на розовом */
+
+    border-radius: 50px;
+    /* Круглая */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+
+    /* Элегантное розовое свечение */
+    box-shadow: 0 4px 15px rgba(255, 143, 163, 0.3);
+
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+/* ЭФФЕКТ ПРИ НАВЕДЕНИИ */
+.btn-trial:hover {
+    transform: translateY(-3px) scale(1.03);
+    /* Всплывает и увеличивается */
+
+    /* Усиливаем свечение */
+    box-shadow: 0 8px 25px rgba(255, 143, 163, 0.5);
+
+    /* Делаем градиент чуть ярче */
+    background: linear-gradient(135deg, #ffadb9 0%, #ff8fa3 100%);
+}
+
+/* ДОБАВИМ ИСКОРКУ-ИКОНКУ ПЕРЕД СЛОВОМ */
+.btn-trial::before {
+    content: '✨';
+    /* Эмодзи-искорка */
+    margin-right: 8px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* --- Стили для красивых кнопок каталога --- */
+.controls button {
+    /* Базовые стили */
+    background: white;
+    /* Фон по умолчанию */
+    color: var(--dark);
+    /* Цвет текста */
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    /* Полупрозрачная золотая рамка */
+
+    /* Шрифты и отступы */
+    padding: 10px 18px;
+    margin: 5px;
+    /* Отступы между кнопками */
+    border-radius: 6px;
+    /* Легкое закругление */
+    font-family: 'Georgia', serif;
+    /* Твой основной шрифт */
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    /* Все заглавные */
+    letter-spacing: 1px;
+    /* Расстояние между буквами */
+
+    /* Анимация и курсор */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    /* Плавное изменение при наведении */
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+/* Эффект при наведении (Золотое сияние) */
+.controls button:hover {
+    background: var(--gold);
+    /* Золотой фон */
+    color: white;
+    /* Белый текст */
+    border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.3);
+    /* Легкая золотая тень */
+    transform: translateY(-2px);
+    /* Кнопка слегка "всплывает" */
+}
+
+/* Эффект при нажатии (Физический клик) */
+.controls button:active {
+    transform: translateY(1px);
+    /* Кнопка "проседает" */
+    box-shadow: 0 2px 6px rgba(197, 160, 89, 0.2);
+}
+
+/* --- ОСОБЫЙ стиль для кнопки "Добавить блюдо" --- */
+/* Я выделил её, чтобы она была самой главной */
+.controls button.btn-add {
+    background: linear-gradient(135deg, #e6c278 0%, #c5a059 50%, #b38f4d 100%);
+    /* Золотой градиент */
+    color: white;
+    border: none;
+    /* Убираем рамку */
+    box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
+    margin-top: 15px;
+    /* Отделяем от категорий */
+    width: 100%;
+    /* Делаем во всю ширину */
+    font-size: 0.9rem;
+}
+
+.controls button.btn-add:hover {
+    filter: brightness(1.1);
+    /* Слегка осветляем при наведении */
+    box-shadow: 0 6px 15px rgba(197, 160, 89, 0.4);
+}
+
+/* Стиль для интерактивного заголовка "Каталог" */
+.controls h3.catalog-title {
+    cursor: pointer;
+    color: var(--dark);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* Эффект подчеркивания при наведении на "Каталог" */
+.controls h3.catalog-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.controls h3.catalog-title:hover::after {
+    width: 100%;
+    /* Линия плавно "вырастает" из центра */
+}
+
+#catalogArrow {
+    color: var(--gold);
+    font-size: 0.8em;
+    margin-left: 5px;
+}
+
+/* --- СТИЛИ ДЛЯ ПЕРЕКЛЮЧАТЕЛЯ ТЕМЫ --- */
+
+/* Кнопка (солнце/луна) */
+.theme-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background: none;
+    border: 1px solid #c5a059;
+    /* Твой золотой цвет */
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.theme-btn:hover {
+    background-color: rgba(197, 160, 89, 0.2);
+    transform: scale(1.1);
+}
+
+/* Усиленный темный режим */
+body.dark-mode {
+    background-color: #1a1a1a !important;
+    color: #f5f5f5 !important;
+}
+
+/* Принудительно меняем фон у всех крупных блоков на других страницах */
+.dark-mode header,
+.dark-mode footer,
+.dark-mode section,
+.dark-mode div,
+.dark-mode main {
+    background-color: #121212 !important;
+    border-color: #333 !important;
+    color: #f5f5f5 !important;
+}
+
+/* Исправляем цвет ссылок в меню, чтобы они не были черными на черном */
+.dark-mode nav a {
+    color: #c5a059 !important;
+    /* Твой золотой цвет */
+}
+
+/* Если на страницах есть текст в карточках или описаниях */
+.dark-mode p,
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3 {
+    color: #f5f5f5 !important;
+}

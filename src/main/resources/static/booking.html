@@ -1,53 +1,169 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
-    <title>Бронирование | Даян</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование | DAYAN</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        body {
-            background-color: #fdfaf0;
-            font-family: 'Georgia', serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #333;
-        }
-
-        nav {
-            background: #1a1a1a;
-            padding: 20px;
-            border-bottom: 2px solid #c5a059;
-            width: 100%;
-            text-align: center;
-            box-sizing: border-box;
-        }
-
-        nav a {
-            color: #c5a059;
-            margin: 0 15px;
-            text-decoration: none;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 14px;
-        }
-
         .booking-container {
-            background: white;
-            padding: 40px;
-            margin-top: 50px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 500px;
-            border: 1px solid #eee5d3;
+            background: var(--white);
+            padding: 3rem;
+            margin: 2rem auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow-medium);
+            max-width: 600px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .booking-container h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
             text-align: center;
         }
 
-        h1 {
-            color: #c5a059;
-            text-transform: uppercase;
+        .booking-container p {
+            text-align: center;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-warm) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 138, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">🍽️ DAYAN</a>
+            <ul class="nav-links">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/menu">Меню</a></li>
+                <li><a href="/booking">Бронирование</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#">🛒</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="booking-container">
+            <h1>Забронировать столик</h1>
+            <p>Зарезервируйте лучший столик в нашем ресторане</p>
+
+            <form onsubmit="return bookTable(event)">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" name="name" required placeholder="Иван Иванов">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+7 (XXX) XXX-XX-XX">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="ivan@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Количество гостей</label>
+                    <select id="guests" name="guests" required>
+                        <option value="">Выберите</option>
+                        <option value="1">1 человек</option>
+                        <option value="2">2 человека</option>
+                        <option value="3">3 человека</option>
+                        <option value="4">4 человека</option>
+                        <option value="5">5+ человек</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Дата</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Время</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Комментарии</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Сообщите нам о ваших пожеланиях..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Забронировать столик</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 DAYAN Restaurant. Все права защищены.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        function bookTable(event) {
+            event.preventDefault();
+            alert('Спасибо за бронирование! Мы подтвердим ваш заказ по телефону.');
+            return false;
+        }
+    </script>
+</body>
+</html>
             letter-spacing: 2px;
             margin-bottom: 30px;
         }

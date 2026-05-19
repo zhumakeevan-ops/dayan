@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора | DAYAN</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            background-color: var(--light);
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: white;
+            padding: 2rem 1rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 500;
+        }
+
+        .admin-sidebar h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 1rem;
+        }
+
+        .admin-sidebar a {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-sidebar a:hover,
+        .admin-sidebar a.active {
+            background: rgba(255, 138, 0, 0.2);
+            color: var(--accent-orange);
+            padding-left: 1.5rem;
+        }
+
+        .admin-main {
+            margin-left: 250px;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: var(--dark-text);
+            margin: 0;
+        }
+
+        .admin-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .admin-card h3 {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin: 0 0 0.5rem;
+            font-weight: 600;
+        }
+
+        .admin-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin: 0;
+        }
+
+        .admin-table {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-table tr:hover {
+            background: rgba(255, 138, 0, 0.05);
+        }
+
+        .btn-admin {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background: rgba(255, 138, 0, 0.2);
+            color: var(--accent-orange);
+        }
+
+        .btn-delete {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+        <h2>🍽️ DAYAN</h2>
+        <a href="#dashboard" class="active">📊 Панель управления</a>
+        <a href="#orders">📦 Заказы</a>
+        <a href="#menu">🍖 Меню</a>
+        <a href="#staff">👥 Сотрудники</a>
+        <a href="#reviews">⭐ Отзывы</a>
+        <a href="#bookings">📅 Бронирования</a>
+        <a href="#analytics">📈 Аналитика</a>
+        <a href="#settings">⚙️ Настройки</a>
+        <a href="/">🚪 Выход</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+        <!-- HEADER -->
+        <div class="admin-header">
+            <h1>Панель администратора</h1>
+            <span style="color: #888;">Добро пожаловать, Администратор!</span>
+        </div>
+
+        <!-- STATS CARDS -->
+        <div class="admin-cards">
+            <div class="admin-card">
+                <h3>Заказы сегодня</h3>
+                <p class="number">24</p>
+            </div>
+            <div class="admin-card">
+                <h3>Доход (сегодня)</h3>
+                <p class="number">45,200₽</p>
+            </div>
+            <div class="admin-card">
+                <h3>Клиенты</h3>
+                <p class="number">1,234</p>
+            </div>
+            <div class="admin-card">
+                <h3>Рейтинг</h3>
+                <p class="number">4.8★</p>
+            </div>
+        </div>
+
+        <!-- RECENT ORDERS TABLE -->
+        <div class="admin-table" style="margin-top: 2rem;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Клиент</th>
+                        <th>Блюда</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#1001</td>
+                        <td>Иван И.</td>
+                        <td>Плов, Лагман</td>
+                        <td>570₽</td>
+                        <td><span style="background: #d4edda; color: #155724; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem;">✓ Доставлено</span></td>
+                        <td>
+                            <button class="btn-admin btn-edit">Редактировать</button>
+                            <button class="btn-admin btn-delete">Удалить</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#1002</td>
+                        <td>Мария К.</td>
+                        <td>Манты, Салат</td>
+                        <td>380₽</td>
+                        <td><span style="background: #fff3cd; color: #856404; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem;">⏱ В процессе</span></td>
+                        <td>
+                            <button class="btn-admin btn-edit">Редактировать</button>
+                            <button class="btn-admin btn-delete">Удалить</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#1003</td>
+                        <td>Петр С.</td>
+                        <td>Шашлык, Чай</td>
+                        <td>420₽</td>
+                        <td><span style="background: #d1ecf1; color: #0c5460; padding: 0.4rem 0.8rem; border-radius: 4px; font-size: 0.85rem;">🔔 Подтверждено</span></td>
+                        <td>
+                            <button class="btn-admin btn-edit">Редактировать</button>
+                            <button class="btn-admin btn-delete">Удалить</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Navbar functionality
+        document.querySelectorAll('.admin-sidebar a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (!link.href.includes('/')) {
+                    e.preventDefault();
+                    document.querySelectorAll('.admin-sidebar a').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

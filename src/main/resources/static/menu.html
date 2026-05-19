@@ -3,101 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Меню | Ресто-чайхана Даян</title>
-    <style>
-        :root { --gold: #c5a059; --cream: #fffdf5; --dark: #121212; --text: #333; }
-        body { margin: 0; font-family: 'Georgia', serif; background-color: var(--cream); color: var(--text); padding-bottom: 100px; }
-        nav { background-color: var(--cream); padding: 20px 0; text-align: center; border-bottom: 1px solid rgba(197,160,89,0.3); position: sticky; top: 0; z-index: 1000; }
-        nav a { color: var(--text); text-decoration: none; margin: 0 15px; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; transition: 0.3s; }
-        nav a:hover { color: var(--gold); }
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
-        .category-title { color: var(--gold); text-align: center; font-size: 2rem; margin: 50px 0 25px; text-transform: uppercase; letter-spacing: 2px; border-bottom: 2px solid var(--gold); display: block; }
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-        .menu-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #eee; display: flex; flex-direction: column; }
-        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(197,160,89,0.2); }
-        .menu-card img { width: 100%; height: 200px; object-fit: cover; background-color: #f0f0f0; }
-        .card-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .card-info h3 { margin: 0 0 10px; font-size: 1.2rem; color: var(--dark); }
-        .price-tag { color: var(--gold); font-weight: bold; font-size: 1.3rem; margin-top: 10px; }
-        .controls { margin: 20px; }
-        .controls button { margin: 5px; padding: 8px 16px; border: 1px solid var(--gold); background: white; color: var(--text); cursor: pointer; border-radius: 5px; font-family: 'Georgia', serif; transition: 0.2s; }
-        .controls button:hover { background: var(--gold); color: white; }
-        .btn-order { display: inline-block; background: linear-gradient(135deg, #e6c278, #c5a059, #b38f4d); color: white; text-align: center; padding: 15px 40px; border-radius: 8px; font-weight: bold; text-transform: uppercase; font-size: 0.9rem; cursor: pointer; border: none; transition: 0.3s; }
-        .btn-order:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(197,160,89,0.4); }
-        #loading { text-align: center; padding: 40px; color: var(--gold); font-size: 1.2rem; }
-        footer { background: var(--dark); color: white; padding: 40px; text-align: center; margin-top: 80px; }
-        .theme-btn { position: fixed; top: 10px; right: 20px; background: none; border: 1px solid #c5a059; border-radius: 50%; width: 35px; height: 35px; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; z-index: 1000; }
+    <title>Меню | DAYAN Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">DAYAN</a>
+            <ul class="nav-links">
+                <li><a href="/">Главная</a></li>
+                <li><a href="/menu">Меню</a></li>
+                <li><a href="/booking">Бронирование</a></li>
+                <li><a href="/reviews">Отзывы</a></li>
+                <li><a href="#" class="cart-icon">🛒</a></li>
+            </ul>
+        </div>
+    </nav>
 
-        /* --- КНОПКА ДОБАВИТЬ В КОРЗИНУ --- */
-        .add-to-cart {
-            width: 100%;
-            margin-top: 12px;
-            padding: 10px;
-            background: linear-gradient(135deg, #c5a059, #a68442);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-family: 'Georgia', serif;
-            font-size: 0.95rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .add-to-cart:hover { background: #1a1a1a; color: #c5a059; }
-        .add-to-cart.added { background: #28a745; }
+    <div class="container">
+        <div class="section">
+            <h1 style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--dark-text);">Наше Меню</h1>
+            <p style="text-align: center; color: #888; font-size: 1.1rem; margin-bottom: 2rem;">Попробуйте самые вкусные блюда традиционной кухни</p>
+        </div>
 
-        /* --- КОРЗИНА --- */
-        .cart-bar {
-            position: fixed;
-            bottom: -120px;
-            left: 0; right: 0;
-            background: linear-gradient(135deg, #1a1a1a, #2a2118);
-            border-top: 2px solid var(--gold);
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 9999;
-            transition: bottom 0.4s ease;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .cart-bar.visible { bottom: 0; }
-        .cart-info { color: white; font-size: 1rem; }
-        .cart-info span { color: var(--gold); font-weight: bold; font-size: 1.2rem; }
-        .cart-actions { display: flex; gap: 10px; }
-        .cart-btn-order {
-            padding: 12px 28px;
-            background: linear-gradient(135deg, #c5a059, #a68442);
-            color: white;
-            border: none;
-            border-radius: 25px;
-            font-family: 'Georgia', serif;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .cart-btn-order:hover { background: white; color: var(--gold); }
-        .cart-btn-clear {
-            padding: 12px 20px;
-            background: transparent;
-            color: #888;
-            border: 1px solid #555;
-            border-radius: 25px;
-            font-family: 'Georgia', serif;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .cart-btn-clear:hover { border-color: #ff4d4d; color: #ff4d4d; }
+        <div id="loading">Загрузка меню...</div>
+        <div class="menu-grid" id="menuContainer"></div>
+    </div>
 
-        /* --- ТЁМНАЯ ТЕМА --- */
-        body.dark-mode { background-color: #1a1a1a; color: #f5f5f5; }
-        body.dark-mode nav { background-color: #121212; }
-        body.dark-mode nav a { color: #ccc; }
-        body.dark-mode .menu-card { background: #2a2118; border-color: #c5a059; }
-        body.dark-mode .card-info h3 { color: #f5f5f5; }
+    <!-- КОРЗИНА -->
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info">
+            <span id="cartCount">0</span> блюд в корзине • Сумма: <span id="cartTotal">0₽</span>
+        </div>
+        <div class="cart-actions">
+            <button class="cart-btn-order" onclick="placeOrder()">Заказать</button>
+            <button class="cart-btn-clear" onclick="clearCart()">Очистить</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 DAYAN Restaurant. Все права защищены.</p>
+        <p>Тел: +7 (XXX) XXX-XX-XX | Email: info@dayan.com</p>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
         body.dark-mode .controls button { background: #2a2118; color: #f5f5f5; border-color: #c5a059; }
     </style>
 </head>
